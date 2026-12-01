@@ -224,6 +224,25 @@ export default function ColoringBookFundraiserGuide() {
           </li>
         </ul>
 
+        <h2>Coloring books vs catalog and magazine fundraisers</h2>
+        <p>
+          A catalog or magazine fundraiser asks families to buy products they
+          may not want: wrapping paper, cookie dough, magazines, and gadgets.
+          The school handles order forms, collects money, and chases down
+          late payments, and a share of every sale goes to the catalog
+          company before the school sees a cent.
+        </p>
+        <p>
+          A coloring book fundraiser flips that around. Students draw the
+          art, so there is nothing to order. Local sponsors pay for the
+          printing, the school pays nothing, and the finished book is a
+          keepsake families actually want because their own child helped make
+          it. There are no order forms, no money to collect up front, and no
+          unsold stock at the end. The school keeps nearly every dollar a
+          copy brings in, and the book stays on the shelf long after the
+          fundraiser ends.
+        </p>
+
         <h2>Frequently asked questions</h2>
         <div className={pageStyles.faq}>
           {FAQS.map((item) => (

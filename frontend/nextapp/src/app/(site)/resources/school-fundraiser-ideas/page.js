@@ -4,10 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import pageStyles from "@/components/content-page/content-page.module.css";
 
 export const metadata = {
-  title:
-    "School Fundraiser Ideas That Cost Nothing: Auctions, Yearbooks & Coloring Book Fundraisers",
+  title: "Easy School Fundraiser Ideas With No Selling",
   description:
-    "School fundraiser ideas that cost nothing up front: no-cost auctions, yearbook and coloring book fundraisers, read-a-thons and more. Pick one and start.",
+    "Easy school fundraisers with no selling: auctions, yearbooks, and coloring book fundraisers. Pick one and start.",
   alternates: { canonical: "/resources/school-fundraiser-ideas" },
 };
 
