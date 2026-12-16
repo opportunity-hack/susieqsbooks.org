@@ -3,11 +3,12 @@ import styles from "@/components/content-page/content-page.module.css";
 import StateInterestForm from "@/components/state-interest-form/StateInterestForm";
 
 /**
- * Variant B for state feeler pages (A/B test against the standard
- * ContentPage layout). Built for the demographic: teachers and parents
- * reading on a phone between other things. Short sentences, plain words,
- * three steps, one short form. The offer leads; the "we are new here"
- * note sits right above the form so expectations stay honest.
+ * State feeler page: the offer-first layout with the short on-page form.
+ * Built for the demographic: teachers and parents reading on a phone
+ * between other things. Short sentences, plain words, three steps, one
+ * short form. The offer leads; the "we are new here" note sits right
+ * above the form so expectations stay honest. This was variant B in the
+ * Oct-Dec 2026 A/B test; it is now the layout for every state.
  */
 export default function StateFeelerB({ state }) {
   const metros = state.metros.join(", ");

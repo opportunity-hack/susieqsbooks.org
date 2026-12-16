@@ -192,6 +192,28 @@ export default function FundraiserIdeas() {
         .
       </p>
 
+      <h2>Magazine and catalog fundraisers</h2>
+      <p>
+        Catalog and magazine sales are the fundraiser most parents know:
+        kids carry an order form, relatives pick wrapping paper or a
+        magazine subscription, and someone at the school collects the
+        money and sorts the deliveries. The kids do the selling, too,
+        which is the part nobody enjoys. It works, but families buy
+        things they do not need, volunteers handle cash and order forms,
+        and the catalog company keeps a cut of every sale.
+      </p>
+      <p>
+        A coloring book fundraiser skips the order form. Students draw
+        the art in class, local sponsors pay for the printing, and the
+        school pays nothing up front. Families buy a book their own child
+        helped make and keep it on the shelf. There is nothing to sort,
+        store, or deliver at the end. See how the{" "}
+        <Link href="/resources/coloring-book-fundraiser">
+          coloring book fundraiser
+        </Link>{" "}
+        works, step by step.
+      </p>
+
       <h2>How to choose</h2>
       <p>
         Short on volunteers? Pick from the low-effort tier — the{" "}
@@ -220,8 +242,16 @@ export default function FundraiserIdeas() {
         <Link href="/locations/connecticut">
           coloring book fundraiser in Connecticut
         </Link>
-        , and a{" "}
+        , a{" "}
         <Link href="/locations/texas">coloring book fundraiser in Texas</Link>
+        , a{" "}
+        <Link href="/locations/california">
+          coloring book fundraiser in California
+        </Link>
+        , and a{" "}
+        <Link href="/locations/pennsylvania">
+          coloring book fundraiser in Pennsylvania
+        </Link>
         .
       </p>
 

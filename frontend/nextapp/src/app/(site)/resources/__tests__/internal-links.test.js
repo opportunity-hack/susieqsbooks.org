@@ -35,4 +35,23 @@ describe("internal links to state pages", () => {
     expect(links.length).toBe(1);
     expect(links[0]).toHaveAttribute("href", "/locations/maryland");
   });
+
+  // California and Pennsylvania sat at zero Search Console impressions in
+  // the Dec 14, 2026 check; the ideas guide closing paragraph links to
+  // them so Google has a crawl path beyond the sitemap.
+  it("fundraiser ideas guide links to California and Pennsylvania", () => {
+    render(<FundraiserIdeas />);
+    for (const [state, href] of [
+      ["California", "/locations/california"],
+      ["Pennsylvania", "/locations/pennsylvania"],
+    ]) {
+      const links = screen.getAllByRole("link", {
+        name: new RegExp(`coloring book fundraiser in ${state}`, "i"),
+      });
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link).toHaveAttribute("href", href);
+      }
+    }
+  });
 });
