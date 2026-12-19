@@ -7,11 +7,11 @@ import { requestSchool } from "@/lib/api";
 import { trackSchoolRequestSubmitted } from "@/lib/analytics";
 
 /**
- * Variant B conversion for state feeler pages: a short on-page form
- * instead of sending visitors to the full add-school page. Four fields,
- * plain words. Submits to the same school-request endpoint the
- * add-school form uses; the message field records the source page so
- * admins (and the experiment read) can tell B submissions apart.
+ * Conversion form for state feeler pages: a short on-page form instead
+ * of sending visitors to the full add-school page. Four fields, plain
+ * words. Submits to the same school-request endpoint the add-school
+ * form uses; the message field records the source page so admins can
+ * tell where a signup came from.
  */
 export default function StateInterestForm({ state }) {
   const [name, setName] = useState("");
@@ -39,7 +39,7 @@ export default function StateInterestForm({ state }) {
         school_name: schoolName.trim(),
         city: city.trim(),
         state: stateValue,
-        message: `Count-us-in form on /locations/${state.slug} (variant B)`,
+        message: `Count-us-in form on /locations/${state.slug}`,
         website,
       });
       trackSchoolRequestSubmitted({ school: schoolName.trim(), state: stateValue });
