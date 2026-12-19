@@ -116,3 +116,38 @@ describe("offer-first page on every state", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("Arizona metro Phoenix section", () => {
+  it("shows the active-state section and Phoenix link, without the new-state intro", () => {
+    const { container } = render(
+      <StateFeelerPage params={{ state: "arizona" }} />,
+    );
+    expect(
+      screen.getByRole("heading", {
+        name: /already live in metro phoenix/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /phoenix-area page/i }),
+    ).toHaveAttribute("href", "/locations/phoenix");
+    expect(container.textContent).not.toContain("We are new in Arizona");
+    expect(container.textContent).not.toContain(
+      "When enough Arizona schools join",
+    );
+    expect(
+      screen.getByRole("button", { name: "Count us in" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the new-state intro and no Arizona section on other states (California)", () => {
+    const { container } = render(
+      <StateFeelerPage params={{ state: "california" }} />,
+    );
+    expect(container.textContent).toContain("We are new in California");
+    expect(
+      screen.queryByRole("heading", {
+        name: /already live in metro phoenix/i,
+      }),
+    ).not.toBeInTheDocument();
+  });
+});
