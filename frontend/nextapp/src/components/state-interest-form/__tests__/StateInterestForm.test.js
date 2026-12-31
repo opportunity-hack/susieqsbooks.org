@@ -50,7 +50,7 @@ describe("StateInterestForm", () => {
     ).toBeInTheDocument();
   });
 
-  it("submits to the school-request endpoint with the state preset and the variant marker", async () => {
+  it("submits to the school-request endpoint with the state preset and the source page", async () => {
     render(<StateInterestForm state={TEXAS} />);
     await fillForm();
     await userEvent.click(screen.getByRole("button", { name: "Count us in" }));
@@ -62,7 +62,7 @@ describe("StateInterestForm", () => {
         school_name: "Desert Sun Elementary",
         city: "Austin",
         state: "Texas",
-        message: expect.stringContaining("variant B"),
+        message: "Count-us-in form on /locations/texas",
       }),
     );
     expect(trackSchoolRequestSubmitted).toHaveBeenCalledWith({

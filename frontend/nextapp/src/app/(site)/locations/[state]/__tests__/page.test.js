@@ -61,13 +61,13 @@ describe("Maryland St. Michaels section", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/talbot county/i)).toBeInTheDocument();
-    // Maryland stays variant B: offer-first page with the form.
+    // Maryland renders the offer-first page with the form, like every state.
     expect(
       screen.getByRole("button", { name: "Count us in" }),
     ).toBeInTheDocument();
   });
 
-  it("does not show the section on other variant B states (Texas)", () => {
+  it("does not show the section on other states (Texas)", () => {
     render(<StateFeelerPage params={{ state: "texas" }} />);
     expect(
       screen.queryByRole("heading", {
@@ -77,8 +77,8 @@ describe("Maryland St. Michaels section", () => {
   });
 });
 
-describe("variant rendering", () => {
-  it("renders the simple offer-first page with the form for variant B states (Texas)", () => {
+describe("offer-first page on every state", () => {
+  it("renders the simple offer-first page with the form (Texas)", () => {
     render(<StateFeelerPage params={{ state: "texas" }} />);
     expect(
       screen.getByRole("heading", {
@@ -90,13 +90,64 @@ describe("variant rendering", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the standard waitlist page for variant A states (Florida)", () => {
-    render(<StateFeelerPage params={{ state: "florida" }} />);
+  // California and DC were variant A in the Oct-Dec 2026 A/B test; the
+  // Dec 2026 rollout put every state on the offer-first page.
+  it("renders the form for formerly variant A states (California)", () => {
+    render(<StateFeelerPage params={{ state: "california" }} />);
     expect(
-      screen.getByRole("heading", { name: /bring susie q's books to florida/i }),
+      screen.getByRole("heading", {
+        name: /free coloring book fundraiser for california schools/i,
+      }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Count us in" }),
+      screen.getByRole("button", { name: "Count us in" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders the form for the District of Columbia", () => {
+    render(<StateFeelerPage params={{ state: "district-of-columbia" }} />);
+    expect(
+      screen.getByRole("heading", {
+        name: /free coloring book fundraiser for district of columbia schools/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Count us in" }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("Arizona metro Phoenix section", () => {
+  it("shows the active-state section and Phoenix link, without the new-state intro", () => {
+    const { container } = render(
+      <StateFeelerPage params={{ state: "arizona" }} />,
+    );
+    expect(
+      screen.getByRole("heading", {
+        name: /already live in metro phoenix/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /phoenix-area page/i }),
+    ).toHaveAttribute("href", "/locations/phoenix");
+    expect(container.textContent).not.toContain("We are new in Arizona");
+    expect(container.textContent).not.toContain(
+      "When enough Arizona schools join",
+    );
+    expect(
+      screen.getByRole("button", { name: "Count us in" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the new-state intro and no Arizona section on other states (California)", () => {
+    const { container } = render(
+      <StateFeelerPage params={{ state: "california" }} />,
+    );
+    expect(container.textContent).toContain("We are new in California");
+    expect(
+      screen.queryByRole("heading", {
+        name: /already live in metro phoenix/i,
+      }),
     ).not.toBeInTheDocument();
   });
 });

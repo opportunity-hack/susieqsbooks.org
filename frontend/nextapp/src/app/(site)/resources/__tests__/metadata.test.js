@@ -3,7 +3,9 @@ import { render, screen } from "@/test-utils/render";
 import ColoringBookFundraiserGuide, {
   metadata as coloringBookMetadata,
 } from "../coloring-book-fundraiser/page";
-import { metadata as ideasMetadata } from "../school-fundraiser-ideas/page";
+import FundraiserIdeas, {
+  metadata as ideasMetadata,
+} from "../school-fundraiser-ideas/page";
 
 describe("resource guide metadata", () => {
   it.each([
@@ -19,6 +21,15 @@ describe("resource guide metadata", () => {
       /start your book today\.$/i,
     );
     expect(ideasMetadata.description).toMatch(/pick one and start\.$/i);
+  });
+
+  it("opens the coloring book guide description with the top query's words", () => {
+    expect(coloringBookMetadata.description).toBe(
+      "Fundraising coloring books for schools: students draw the art, " +
+        "local sponsors cover printing, and the school pays nothing. " +
+        "Start your book today.",
+    );
+    expect(coloringBookMetadata.description.length).toBeLessThanOrEqual(155);
   });
 
   it("retitles the ideas guide for the easy, no-selling queries", () => {
@@ -40,6 +51,17 @@ describe("coloring book guide catalog comparison section", () => {
     expect(
       screen.getByRole("heading", {
         name: /coloring books vs catalog and magazine fundraisers/i,
+      }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("ideas guide magazine and catalog section", () => {
+  it("shows the magazine and catalog fundraisers section", () => {
+    render(<FundraiserIdeas />);
+    expect(
+      screen.getByRole("heading", {
+        name: /magazine and catalog fundraisers/i,
       }),
     ).toBeInTheDocument();
   });

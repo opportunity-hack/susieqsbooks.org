@@ -103,6 +103,11 @@ const FAQS = [
       "Auction only donated items: gift cards and experiences from local businesses, teacher time such as tutoring or lunch with a favorite teacher, priority perks like the principal's parking spot, and framed student art. Because nothing is bought, every bid is profit. Pair the auction with an existing event so the venue and the crowd are already there.",
   },
   {
+    question: "What are good fundraising ideas for low-income schools?",
+    answer:
+      "Pick fundraisers with no upfront cost and no required purchases from families: a read-a-thon on pledges, a used book sale with donated books, restaurant give-back nights, or a coloring book fundraiser where local sponsors cover printing and the school pays nothing. Avoid order-form sales and anything where a child only takes part if someone at home pays.",
+  },
+  {
     question: "What are good fundraising ideas for a school yearbook?",
     answer:
       "Sell sponsor ads to local businesses to cover the printing, take pre-orders so you print only what is sold, and run a cover art contest to build demand. A student art book raises money the same way at classroom scale: sponsors fund the printing and families buy a keepsake their own child helped make.",
@@ -192,6 +197,54 @@ export default function FundraiserIdeas() {
         .
       </p>
 
+      <h2>Magazine and catalog fundraisers</h2>
+      <p>
+        Catalog and magazine sales are the fundraiser most parents know:
+        kids carry an order form, relatives pick wrapping paper or a
+        magazine subscription, and someone at the school collects the
+        money and sorts the deliveries. The kids do the selling, too,
+        which is the part nobody enjoys. It works, but families buy
+        things they do not need, volunteers handle cash and order forms,
+        and the catalog company keeps a cut of every sale.
+      </p>
+      <p>
+        A coloring book fundraiser skips the order form. Students draw
+        the art in class, local sponsors pay for the printing, and the
+        school pays nothing up front. Families buy a book their own child
+        helped make and keep it on the shelf. There is nothing to sort,
+        store, or deliver at the end. See how the{" "}
+        <Link href="/resources/coloring-book-fundraiser">
+          coloring book fundraiser
+        </Link>{" "}
+        works, step by step.
+      </p>
+
+      <h2>Fundraising ideas for low-income schools</h2>
+      <p>
+        When family budgets are tight, the fundraiser has to work without
+        asking families to buy anything. That rules out order-form sales
+        and any event where a child only takes part if someone at home
+        pays. Start with ideas that need no upfront cost and no required
+        purchases from families: a read-a-thon built on pledges, a used
+        book sale stocked with donated books, or a restaurant give-back
+        night. None of them asks the school to buy inventory first.
+      </p>
+      <p>
+        Sponsors can carry the cost instead. In a coloring book
+        fundraiser, students draw the art in class and local sponsors
+        cover printing, so the school pays nothing and every child is in
+        the book. Families who want a copy can buy one, but no child is
+        left out if they do not. See how to{" "}
+        <Link href="/resources/find-local-sponsors">
+          find local sponsors
+        </Link>{" "}
+        for your school, and how the{" "}
+        <Link href="/resources/coloring-book-fundraiser">
+          coloring book fundraiser
+        </Link>{" "}
+        works.
+      </p>
+
       <h2>How to choose</h2>
       <p>
         Short on volunteers? Pick from the low-effort tier — the{" "}
@@ -220,8 +273,16 @@ export default function FundraiserIdeas() {
         <Link href="/locations/connecticut">
           coloring book fundraiser in Connecticut
         </Link>
-        , and a{" "}
+        , a{" "}
         <Link href="/locations/texas">coloring book fundraiser in Texas</Link>
+        , a{" "}
+        <Link href="/locations/california">
+          coloring book fundraiser in California
+        </Link>
+        , and a{" "}
+        <Link href="/locations/pennsylvania">
+          coloring book fundraiser in Pennsylvania
+        </Link>
         .
       </p>
 

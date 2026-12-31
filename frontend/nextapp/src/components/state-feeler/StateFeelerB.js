@@ -3,11 +3,12 @@ import styles from "@/components/content-page/content-page.module.css";
 import StateInterestForm from "@/components/state-interest-form/StateInterestForm";
 
 /**
- * Variant B for state feeler pages (A/B test against the standard
- * ContentPage layout). Built for the demographic: teachers and parents
- * reading on a phone between other things. Short sentences, plain words,
- * three steps, one short form. The offer leads; the "we are new here"
- * note sits right above the form so expectations stay honest.
+ * State feeler page: the offer-first layout with the short on-page form.
+ * Built for the demographic: teachers and parents reading on a phone
+ * between other things. Short sentences, plain words, three steps, one
+ * short form. The offer leads; the "we are new here" note sits right
+ * above the form so expectations stay honest. This was variant B in the
+ * Oct-Dec 2026 A/B test; it is now the layout for every state.
  */
 export default function StateFeelerB({ state }) {
   const metros = state.metros.join(", ");
@@ -73,12 +74,33 @@ export default function StateFeelerB({ state }) {
           </>
         )}
 
+        {state.slug === "arizona" && (
+          <>
+            <h2>Already live in metro Phoenix</h2>
+            <p>
+              Arizona is one of our two active states. Classrooms across
+              the Valley are making books now. See the{" "}
+              <Link href="/locations/phoenix">Phoenix-area page</Link> for
+              participating districts. Outside metro Phoenix? Your school
+              can join too. Fill out the form below.
+            </p>
+          </>
+        )}
+
         <h2>Tell us your school wants in</h2>
-        <p>
-          We are new in {state.name}, and schools are signing up now. When
-          enough {state.name} schools join, we start printing there. Fill
-          this out and we will email you when your school can start.
-        </p>
+        {state.slug === "arizona" ? (
+          <p>
+            Books are already being made in classrooms across the Valley.
+            Fill this out and we will email you about getting your school
+            started.
+          </p>
+        ) : (
+          <p>
+            We are new in {state.name}, and schools are signing up now. When
+            enough {state.name} schools join, we start printing there. Fill
+            this out and we will email you when your school can start.
+          </p>
+        )}
         <StateInterestForm state={state} />
 
         <p>
