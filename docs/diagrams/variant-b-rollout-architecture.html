@@ -10361,6 +10361,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (!href || href.length > 512) return false;
         return /^[A-Za-z0-9][A-Za-z0-9._-]*\.html(?:\?[A-Za-z0-9._~/=&%+!?$-]*)?(?:#[A-Za-z0-9._~/=&%+!?$-]*)?$/.test(href);
       }
+      /**
+       * Rebuild a validated relative .html href from percent-encoded parts,
+       * so navigation sinks never receive raw user-provided text.
+       */
+      function encodeRelativeHtmlHref(value) {
+        if (!isSafeRelativeHtmlHref(value)) return null;
+        var href = value.trim();
+        var hashIndex = href.indexOf('#');
+        var hash = hashIndex >= 0 ? href.slice(hashIndex + 1) : '';
+        var target = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+        var queryIndex = target.indexOf('?');
+        var filename = queryIndex >= 0 ? target.slice(0, queryIndex) : target;
+        var query = queryIndex >= 0 ? target.slice(queryIndex + 1) : '';
+        var pairs = [];
+        new URLSearchParams(query).forEach(function (paramValue, paramKey) {
+          pairs.push(encodeURIComponent(paramKey) + '=' + encodeURIComponent(paramValue));
+        });
+        return encodeURIComponent(filename)
+          + (pairs.length ? '?' + pairs.join('&') : '')
+          + (hash ? '#' + encodeURIComponent(hash) : '');
+      }
       function currentPageHref() {
         var parts = (location.pathname || '').split('/');
         var filename = parts[parts.length - 1] || '';
@@ -10408,7 +10429,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return null;
       }
       function navigateToRelativeHtml(href) {
-        var next = hrefWithFrom(href);
+        var next = encodeRelativeHtmlHref(hrefWithFrom(href));
         if (!next) return false;
         location.assign(next);
         return true;
@@ -10416,7 +10437,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function navigateToParent() {
         var parent = resolveParentHref();
         if (!parent) return false;
-        location.assign(withReaderContext(parent));
+        var target = encodeRelativeHtmlHref(withReaderContext(parent));
+        if (!target) return false;
+        location.assign(target);
         return true;
       }
       function syncParentBackControls() {
@@ -10480,7 +10503,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         targets.forEach(function (target, index) {
           var link = document.createElement('a');
           link.className = 'semantic-passport-drilldown';
-          link.href = hrefWithFrom(target.href) || target.href;
+          link.href = encodeRelativeHtmlHref(hrefWithFrom(target.href) || target.href) || '#';
           link.setAttribute('data-drilldown-index', String(index));
           link.setAttribute('aria-label', viewerText('viewer.passport.drilldowns.open', { label: target.label }));
           var title = document.createElement('span');
